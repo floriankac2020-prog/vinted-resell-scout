@@ -153,7 +153,7 @@ def comparable_items(candidate: Item, pool: list[Item], rule: dict) -> list[Item
             continue
         if not all(text(term) in text(other.title) for term in rule.get("model_terms", [])):
             continue
-        if any(bad in text(other.title) for bad in BAD_WORDS):
+        if any(bad in text(other.title) for bad in BAD_WORDS + tuple(text(x) for x in rule.get("exclude", []))):
             continue
         other_words = words(other.title)
         overlap = len(base & other_words) / max(1, len(base | other_words))
