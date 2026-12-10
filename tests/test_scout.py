@@ -56,6 +56,21 @@ class TestScout(unittest.TestCase):
         alias_pool = [item(4, 60, brand="Ralph Lauren"), item(5, 65), item(6, 70)]
         self.assertEqual(len(comparable_items(self.candidate, alias_pool, rule)), 3)
 
+    def test_brand_wide_clothing_categories_keep_prices_separate(self):
+        polo = {**RULE, "model_terms": [], "item_type_any": ["poloshirt", "polo shirt"],
+                "brand_aliases": ["Polo Ralph Lauren", "Ralph Lauren"],
+                "exclude": ["rugby", "t-shirt"]}
+        candidate = item(50, 20, title="Polo Ralph Lauren Poloshirt Blau")
+        good = item(51, 65, title="Ralph Lauren Poloshirt Blau", brand="Ralph Lauren")
+        bad = item(52, 140, title="Polo Ralph Lauren T-Shirt Blau")
+        self.assertTrue(eligible(candidate, polo))
+        self.assertEqual(comparable_items(candidate, [good, bad], polo), [good])
+        hoodie = {**polo, "item_type_any": ["hoodie"]}
+        self.assertFalse(eligible(candidate, hoodie))
+        self.assertTrue(eligible(item(53, 25, title="Polo Ralph Lauren Hoodie Blau"), hoodie))
+        self.assertFalse(eligible(item(54, 25, title="Polo Ralph Lauren Sweatshirt Blau"), hoodie))
+        validate({"watches": [polo]})
+
     def test_sold_prices_override_asking_prices_and_set_buy_ceiling(self):
         rule = {**RULE, "sold_comps": [
             {"price": str(price), "size": "L", "condition": "Sehr gut",
