@@ -137,10 +137,15 @@ def brand_matches(item: Item, rule: dict) -> bool:
     return text(item.brand) in {text(name) for name in rule.get("brand_aliases", [rule["brand"]])}
 
 
+def has_item_type(title: str, term: str) -> bool:
+    # A plain substring would mistake "shirt" for "sweatshirt" and "vest" for "vestiaire".
+    return bool(re.search(r"(?<!\w)" + re.escape(text(term)) + r"(?!\w)", title))
+
+
 def title_matches(item: Item, rule: dict) -> bool:
     title = text(item.title)
     return (all(text(term) in title for term in rule.get("model_terms", []))
-            and (not rule.get("item_type_any") or any(text(term) in title for term in rule["item_type_any"]))
+            and (not rule.get("item_type_any") or any(has_item_type(title, term) for term in rule["item_type_any"]))
             and not DEFECT_WORDS.search(title)
             and not any(bad in title for bad in BAD_WORDS + tuple(text(x) for x in rule.get("exclude", []))))
 
@@ -315,8 +320,8 @@ def validate(config: dict) -> None:
         if name in names: raise ValueError("Suchnamen müssen eindeutig sein")
         names.add(name)
         query_for(rule["search_url"], comparable=False)
-        if not rule.get("brand") or not rule.get("model_terms"):
-            raise ValueError(f"{name}: Marke und model_terms fehlen")
+        if not rule.get("brand") or not (rule.get("model_terms") or rule.get("item_type_any")):
+            raise ValueError(f"{name}: Marke sowie Modell oder Kleidungsart fehlen")
         if not rule.get("brand_aliases", [rule["brand"]]) or any(not text(x) for x in rule.get("brand_aliases", [rule["brand"]])):
             raise ValueError(f"{name}: brand_aliases enthält leere Werte")
         if money(rule["max_buy"]) <= 0 or money(rule.get("minimum_margin", 20)) < 20:
