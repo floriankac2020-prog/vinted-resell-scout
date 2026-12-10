@@ -38,6 +38,14 @@ class TestScout(unittest.TestCase):
         self.assertEqual(len(comparable_items(self.candidate,self.pool[:2] + bad,RULE)),2)
         self.assertIsNone(evaluate(self.candidate,self.pool[:2] + bad,RULE))
 
+    def test_winter_jacket_comparisons_exclude_vests(self):
+        rule = {**RULE, "brand": "The North Face", "model_terms": ["Nuptse", "700"],
+                "exclude": ["weste", "vest", "bodywarmer"]}
+        candidate = item(30, 60, "The North Face Nuptse 700 Winterjacke", brand="The North Face")
+        pool = [item(31, 120, "The North Face Nuptse 700 Weste", brand="The North Face"),
+                item(32, 130, "The North Face Nuptse 700 Jacket", brand="The North Face")]
+        self.assertEqual(len(comparable_items(candidate, pool, rule)), 1)
+
     def test_search_url_checks_and_comparison_unbounds_price(self):
         url=query_for(RULE["search_url"],comparable=True)
         self.assertNotIn("price_to",url)
