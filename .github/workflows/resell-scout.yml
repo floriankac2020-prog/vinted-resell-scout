@@ -1,0 +1,38 @@
+name: Resell Scout
+
+on:
+  schedule:
+    - cron: '2/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resell-scout-state
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore seen listings
+        run: python3 state_sync.py restore state/seen.json /tmp/resell-scout.sqlite
+      - name: Check new Vinted offers
+        env:
+          VINTED_ACCESS_ALLOWED: '1'
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 scout.py --config config.example.json --db /tmp/resell-scout.sqlite --once
+      - name: Save seen listings
+        if: success()
+        run: |
+          python3 state_sync.py export state/seen.json /tmp/resell-scout.sqlite
+          if ! git diff --quiet -- state/seen.json || [ ! -f state/seen.json ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add state/seen.json
+            git commit -m 'Update observed listings [skip ci]'
+            git push
+          fi
