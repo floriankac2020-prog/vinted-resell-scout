@@ -2,7 +2,7 @@ name: Resell Scout
 
 on:
   schedule:
-    - cron: '2/5 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       test_push:
