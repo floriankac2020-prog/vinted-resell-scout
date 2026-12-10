@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '2/5 * * * *'
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: 'Nur eine Test-Pushmeldung an ntfy senden'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -20,18 +26,47 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - name: Send test push
+        if: ${{ inputs.test_push }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from urllib.request import Request, urlopen
+          topic = os.environ.get('NTFY_TOPIC', '')
+          if not re.fullmatch(r'[A-Za-z0-9_-]{16,64}', topic):
+              raise SystemExit('NTFY_TOPIC fehlt oder ist ungueltig')
+          url = os.environ['RUN_URL']
+          request = Request(
+              f'https://ntfy.sh/{topic}',
+              data=('TEST: Der Resell-Scout kann Pushmeldungen an dein Handy senden. '
+                    'Dies ist kein Kaufangebot. Lauf: ' + url).encode('utf-8'),
+              method='POST',
+              headers={'Content-Type': 'text/plain; charset=utf-8',
+                       'Title': 'Resell-Scout Test', 'Priority': '4', 'Click': url},
+          )
+          with urlopen(request, timeout=20) as response:
+              payload = json.load(response)
+          if payload.get('event') != 'message' or payload.get('topic') != topic:
+              raise SystemExit('ntfy hat die Testmeldung nicht bestaetigt')
+          print('ntfy hat die Testmeldung bestaetigt')
+          PY
       - name: Restore seen listings
+        if: ${{ !inputs.test_push }}
         run: |
           git fetch origin main
           git show origin/main:state/seen.json > /tmp/resell-latest-seen.json
           python3 state_sync.py restore /tmp/resell-latest-seen.json /tmp/resell-scout.sqlite
       - name: Check new Vinted offers
+        if: ${{ !inputs.test_push }}
         env:
           VINTED_ACCESS_ALLOWED: '1'
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 scout.py --config config.example.json --db /tmp/resell-scout.sqlite --once
       - name: Save seen listings
-        if: success()
+        if: ${{ success() && !inputs.test_push }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
