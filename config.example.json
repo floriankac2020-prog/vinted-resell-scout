@@ -53,6 +53,45 @@
       "estimated_other_costs": 10,
       "min_title_overlap": 0.12,
       "exclude": ["hoodie", "sweatshirt", "style", "defekt", "beschädigt"]
+    },
+    {
+      "name": "The North Face Nuptse 700 Winterjacken",
+      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Nuptse%20700&price_to=120",
+      "brand": "The North Face",
+      "model_terms": ["Nuptse", "700"],
+      "sizes": [],
+      "max_buy": 120,
+      "minimum_margin": 20,
+      "asking_price_haircut": "0.10",
+      "estimated_other_costs": 12,
+      "min_title_overlap": 0.12,
+      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "diablo", "defekt", "beschädigt"]
+    },
+    {
+      "name": "The North Face Himalayan Parka Winterjacken",
+      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Himalayan%20Parka&price_to=130",
+      "brand": "The North Face",
+      "model_terms": ["Himalayan", "Parka"],
+      "sizes": [],
+      "max_buy": 130,
+      "minimum_margin": 20,
+      "asking_price_haircut": "0.10",
+      "estimated_other_costs": 14,
+      "min_title_overlap": 0.12,
+      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "defekt", "beschädigt"]
+    },
+    {
+      "name": "Patagonia Down Sweater Winterjacken",
+      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Down%20Sweater&price_to=110",
+      "brand": "Patagonia",
+      "model_terms": ["Down Sweater"],
+      "sizes": [],
+      "max_buy": 110,
+      "minimum_margin": 20,
+      "asking_price_haircut": "0.10",
+      "estimated_other_costs": 10,
+      "min_title_overlap": 0.12,
+      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "infant", "defekt", "beschädigt"]
     }
   ]
 }
