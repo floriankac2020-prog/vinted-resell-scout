@@ -1,6 +1,6 @@
 # Vinted Resell Scout
 
-Ein Hintergrundprogramm, das neue Angebote zu deinen gespeicherten Suchfiltern abgleicht, einen vorsichtigen Wiederverkaufspreis aus ähnlichen **aktiven Angebotspreisen** schätzt und bei mindestens 20 € Abstand zum Kaufpreis eine Push-Mitteilung aufs iPhone sendet. Der Kauf erfolgt ausschließlich manuell. Es gibt keine automatische Echtheitsprüfung und keine Garantie für Gewinn oder Benachrichtigung in Echtzeit.
+Ein Hintergrundprogramm, das neue Angebote zu deinen gespeicherten Suchfiltern abgleicht und bei mindestens 20 € geschätztem Abstand zwischen Verkaufspreis und Kaufpreis eine Push-Mitteilung aufs iPhone sendet. Der Kauf erfolgt ausschließlich manuell. Es gibt keine automatische Echtheitsprüfung und keine Garantie für Gewinn oder Benachrichtigung in Echtzeit.
 
 ## Wichtige Grenze
 
@@ -12,7 +12,7 @@ Die [Vinted-Pro-API](https://pro-docs.svc.vinted.com/) deckt laut ihrer Dokument
 
 Python 3.11+ genügt, es sind keine weiteren Pakete nötig.
 
-1. Für einen lokalen Betrieb `config.example.json` nach `config.json` kopieren. In Vinted die gewünschten Suchen mit Marken-, Modell-, Größen- und Preisfiltern aufbauen und die jeweilige URL unter `search_url` einsetzen. Die Suchlinks sind **nicht als profitabel verifiziert**. `brand` muss dem angezeigten Markennamen entsprechen; `model_terms` beschreibt die passende Artikelart. `config.example.json` enthält keinen privaten Kanal.
+1. Für einen lokalen Betrieb `config.example.json` nach `config.json` kopieren. In Vinted die gewünschten Suchen mit Marken-, Modell-, Größen- und Preisfiltern aufbauen und die jeweilige URL unter `search_url` einsetzen. Die Suchlinks sind **nicht als profitabel verifiziert**. `brand_aliases` enthält die akzeptierten Schreibweisen der Marke; `model_terms` und `item_type_any` schränken Modell und Artikelart ein. `config.example.json` enthält keinen privaten Kanal.
 2. Auf dem iPhone die [ntfy-App](https://docs.ntfy.sh/subscribe/phone/) installieren und einen privaten, zufällig erzeugten Kanal abonnieren. Diesen Kanal in `config.json` unter `push_topic` eintragen und iOS-Mitteilungen erlauben. Auf `ntfy.sh` ist ein Kanal für jeden zugänglich, der seinen Namen kennt. Beim Tippen auf eine Push-Mitteilung öffnet sich der Angebotslink. Einen neuen Kanal generierst du mit `python3 -c 'import secrets; print("resell_" + secrets.token_hex(18))'`.
 3. Nur mit zulässigem Vinted-Zugang die folgenden Variablen setzen und starten:
 
@@ -25,18 +25,30 @@ Zum einmaligen lokalen Test der Logik mit Mock-Daten: `python3 -m unittest disco
 
 ## Wie die Schätzung entsteht
 
-- Alle 5 Minuten wird pro Suche einmal die neueste Katalogseite geprüft. Nur neue IDs werden bewertet; beim ersten normalen Durchlauf werden bereits vorhandene IDs als Startbestand erfasst.
-- Marke, Modellbegriffe, Größe und Zustand werden verglichen. Als Referenz dienen mindestens drei **andere aktive Angebote** derselben Marke, Größe und ähnlicher Beschreibung. Diese Preise sind noch **keine erzielten Verkäufe**.
-- Das untere Preisviertel der Vergleichsangebote wird um 10 % reduziert. Nur wenn diese Schätzung mindestens 20 € über dem Einkaufspreis liegt, erfolgt eine Meldung. Beispiel: 60 € vorsichtige Verkaufsschätzung minus 39 € Kaufpreis = 21 € geschätzter Preisabstand. Versand, Käuferschutz, Verkaufsgebühren und Steuern gehören **nicht** zu dieser 20-€-Grenze; `estimated_other_costs` wird zusätzlich angezeigt.
-- Fehlende Vergleichsangebote führen zu **keiner** Benachrichtigung. Schlüsselwörter wie „Replica“ werden aussortiert; daraus lässt sich die Echtheit aber nicht sicher ableiten. Vor dem Kauf Fotos, Etikett, Produktcode, Verkäufer und tatsächliche Nachfrage prüfen.
-- Die iPhone-Push-Mitteilung zeigt den Link zum Angebot und drei Vergleichslinks. Du prüfst selbst und kaufst gegebenenfalls direkt in der Vinted-App.
+- Der GitHub-Zeitplan versucht ungefähr alle 5 Minuten einen Lauf zu starten; GitHub kann Läufe verzögern oder auslassen. Nur neue IDs werden bewertet; beim ersten Durchlauf einer neuen Suche werden vorhandene IDs als Startbestand erfasst.
+- Marke, Modell und Artikelart werden genauer abgeglichen. Die Synchilla-Suchen trennen Fleece und Westen. Die Titelähnlichkeit für aktive Vergleiche beträgt mindestens 30 %, Größe und Zustand müssen übereinstimmen. Hinweise auf Löcher, Flecken, Risse, Reparaturen und Fälschungen im **Titel** werden aussortiert. Beschreibungen und Fotos prüft das Programm nicht zuverlässig.
+- Wenn mindestens drei passende, höchstens 90 Tage alte Verkäufe in `sold_comps` hinterlegt sind, nutzt der Scout deren unteres Preisviertel mit 10 % Abschlag. Sonst nutzt er mindestens drei **aktive Angebotspreise** und zieht 20 % ab. Aktive Angebotspreise sind keine erzielten Verkaufspreise. Es werden keine Verkaufsdaten erfunden oder automatisch von eBay abgerufen.
+- Aus der vorsichtigen Verkaufsschätzung minus mindestens 20 € entsteht ein **modellbezogener maximaler Kaufpreis**. Ein Push erfolgt nur, wenn der Artikel darunter liegt und auch die grobe Suchobergrenze `max_buy` einhält. Beispiel: 60 € Schätzung minus 20 € Mindestabstand = höchstens 40 € Kaufpreis. Versand, Käuferschutz, Verkaufsgebühren und Steuern gehören **nicht** zu dieser 20-€-Grenze; `estimated_other_costs` wird zusätzlich angezeigt.
+- Die iPhone-Push-Mitteilung nennt die Preisbasis, den maximalen Kaufpreis, den Angebotslink und bis zu drei Vergleichslinks. Du prüfst Echtheit, Zustand und Preis selbst und kaufst gegebenenfalls direkt in der Vinted-App.
+
+### Verkaufspreise als Referenz hinterlegen
+
+Die [eBay-Produktrecherche](https://www.ebay.de/help/selling/selling-tools/produktrecherche?id=4853) zeigt tatsächlich erzielte Verkaufspreise, auch nach angenommenen Preisvorschlägen. eBays Marketplace-Insights-API für diese Daten ist eingeschränkt und steht neuen Nutzern derzeit nicht offen. Deshalb kann der Scout diese Preise nicht selbst zuverlässig einlesen. Für eine Suche können geprüfte Einzelverkäufe als `sold_comps` eingetragen werden, zum Beispiel:
+
+```json
+"sold_comps": [
+  {"price": "75.00", "size": "L", "condition": "Sehr gut", "sold_at": "2026-12-01", "source_url": "https://www.ebay.de/itm/BEISPIEL-ID"}
+]
+```
+
+Das Beispiel ist **kein echter Verkaufsbeleg**. Trage nur überprüfte, vergleichbare Verkäufe mit funktionierendem eBay-Link ein. Mindestens drei passende Einträge sind nötig; sonst bleibt die gekennzeichnete Schätzung aus aktiven Angeboten aktiv. Neue Marktdaten sollten regelmäßig geprüft werden.
 
 Das Programm prüft nur die ersten Ergebnisse jeder Suche. Bei sehr vielen neuen Artikeln zwischen zwei Läufen können Treffer fehlen. Für mehr Suchbereiche eigene `watches` anlegen. Änderungen am HTML der Suchseite können den Abruf jederzeit stoppen. `scout.sqlite` enthält bereits gesehene IDs und versendete Meldungen; vor dem Teilen eines Projekts diese Datei entfernen. Erstelle keine öffentliche Kopie deiner Zugangsdaten.
 
 ## Öffentliche GitHub-Actions-Variante
 
-Im Paket liegt ein Workflow unter `.github/workflows/resell-scout.yml`. In einem **separaten öffentlichen Repository** dürfen `scout.py`, `state_sync.py`, `config.example.json`, `state/seen.json`, Tests, README und Workflow liegen. **`config.json` mit dem privaten Push-Kanal darf nicht hochgeladen werden.** Der Kanal wird stattdessen in den Repository-Einstellungen unter **Settings → Secrets and variables → Actions → New repository secret** als `NTFY_TOPIC` hinterlegt. Repository-Workflows erhalten ihn nur während eines Laufs. Stelle sicher, dass Actions für das Repository aktiviert sind und der Workflow Schreibrechte auf Repository-Inhalte nutzen darf; die Workflow-Datei fordert `contents: write` an.
+Im Paket liegt der automatische Workflow unter `.github/workflows/resell-scout-auto.yml`; `.github/workflows/resell-scout.yml` dient zum manuellen Start. In einem **separaten öffentlichen Repository** dürfen `scout.py`, `state_sync.py`, `config.example.json`, `state/seen.json`, Tests, README und Workflows liegen. **`config.json` mit dem privaten Push-Kanal darf nicht hochgeladen werden.** Der Kanal wird stattdessen in den Repository-Einstellungen unter **Settings → Secrets and variables → Actions → New repository secret** als `NTFY_TOPIC` hinterlegt. Repository-Workflows erhalten ihn nur während eines Laufs. Stelle sicher, dass Actions für das Repository aktiviert sind und der Workflow Schreibrechte auf Repository-Inhalte nutzen darf; die Workflow-Datei fordert `contents: write` an.
 
-Der Workflow fragt ungefähr alle fünf Minuten ab, speichert bereits gesehene Angebots-IDs in `state/seen.json` und kann auch manuell über **Actions → Resell Scout → Run workflow** gestartet werden. GitHub kann geplante Läufe verzögern oder auslassen. Der öffentliche Status enthält Angebots-IDs, aber keinen Push-Kanal. Die ersten Läufe können bereits bekannte Angebote still als Ausgangsbestand markieren. Veränderte HTML-Strukturen oder Serverblockaden stoppen den Abruf; kontrolliere deshalb regelmäßig die Actions-Protokolle.
+Der automatische Workflow speichert bereits gesehene Angebots-IDs in `state/seen.json`. Ein manueller Lauf ist über **Actions → Resell Scout → Run workflow** möglich. GitHub kann geplante Läufe verzögern oder auslassen. Der öffentliche Status enthält Angebots-IDs, aber keinen Push-Kanal. Die ersten Läufe neuer Suchen können bereits bekannte Angebote still als Ausgangsbestand markieren. Veränderte HTML-Strukturen oder Serverblockaden stoppen den Abruf; kontrolliere deshalb regelmäßig die Actions-Protokolle.
 
-Die sieben voreingestellten Suchen stehen in `config.example.json`: Ralph Lauren Oxford-Hemden und Rugby-Shirts, Patagonia Synchilla, Carhartt WIP Detroit-Jacken sowie The North Face Nuptse 700, The North Face Himalayan Parka und Patagonia Down Sweater als Winterjacken. Westen, Kinderartikel und erkennbare Defekte sind bei den neuen Jackensuchen ausgeschlossen. Wenn ein Lauf fehlschlägt, sendet `notify_failure.py` eine Push-Mitteilung mit dem Link zum GitHub-Protokoll.
+Die acht voreingestellten Suchen stehen in `config.example.json`: Ralph Lauren Oxford-Hemden und Rugby-Shirts, Patagonia Synchilla Fleece und Westen, Carhartt WIP Detroit-Jacken sowie The North Face Nuptse 700, The North Face Himalayan Parka und Patagonia Down Sweater als Winterjacken. Westen und Kinderartikel sind bei den Jackensuchen ausgeschlossen. Wenn ein Lauf fehlschlägt, sendet `notify_failure.py` eine Push-Mitteilung mit dem Link zum GitHub-Protokoll.
