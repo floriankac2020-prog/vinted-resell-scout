@@ -1,0 +1,5 @@
+config.json
+scout.sqlite
+scout.sqlite-*
+__pycache__/
+.env
