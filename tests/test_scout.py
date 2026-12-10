@@ -1,12 +1,13 @@
 import sqlite3
 import tempfile
 import unittest
+from datetime import date
 from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from scout import CatalogParser, Item, comparable_items, cycle, evaluate, push_send, query_for, validate
+from scout import CatalogParser, Item, comparable_items, cycle, eligible, evaluate, push_send, query_for, validate
 from state_sync import export, restore
 
 
@@ -45,6 +46,28 @@ class TestScout(unittest.TestCase):
         pool = [item(31, 120, "The North Face Nuptse 700 Weste", brand="The North Face"),
                 item(32, 130, "The North Face Nuptse 700 Jacket", brand="The North Face")]
         self.assertEqual(len(comparable_items(candidate, pool, rule)), 1)
+
+    def test_brand_aliases_item_type_and_damage_filter(self):
+        rule = {**RULE, "brand_aliases": ["Polo Ralph Lauren", "Ralph Lauren"],
+                "model_terms": ["Oxford"], "item_type_any": ["hemd", "shirt"]}
+        self.assertTrue(eligible(item(1, 25, brand="Ralph Lauren"), rule))
+        self.assertFalse(eligible(item(2, 25, title="Polo Ralph Lauren Oxford Hemd mit Loch"), rule))
+        self.assertFalse(eligible(item(3, 25, title="Polo Ralph Lauren Oxford Hose"), rule))
+        alias_pool = [item(4, 60, brand="Ralph Lauren"), item(5, 65), item(6, 70)]
+        self.assertEqual(len(comparable_items(self.candidate, alias_pool, rule)), 3)
+
+    def test_sold_prices_override_asking_prices_and_set_buy_ceiling(self):
+        rule = {**RULE, "sold_comps": [
+            {"price": str(price), "size": "L", "condition": "Sehr gut",
+             "sold_at": date.today().isoformat(), "source_url": f"https://www.ebay.de/itm/{i}"}
+            for i, price in enumerate((80, 85, 90), 1)], "sold_price_haircut": "0.10"}
+        result = evaluate(self.candidate, self.pool, rule)
+        self.assertEqual(result["price_basis"], "sold")
+        self.assertEqual(result["estimate"], Decimal("72.00"))
+        self.assertEqual(result["max_buy_for_piece"], Decimal("52.00"))
+        self.assertIsNone(evaluate(item(8, 53), self.pool, rule))
+        stale = {**rule, "sold_comps": [{**x, "sold_at": "2020-01-01"} for x in rule["sold_comps"]]}
+        self.assertEqual(evaluate(self.candidate, self.pool, stale)["price_basis"], "asking")
 
     def test_search_url_checks_and_comparison_unbounds_price(self):
         url=query_for(RULE["search_url"],comparable=True)
