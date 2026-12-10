@@ -2,7 +2,7 @@ name: Resell Scout
 
 on:
   schedule:
-    - cron: '3/5 * * * *'
+    - cron: '2/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,8 +18,13 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - name: Restore seen listings
-        run: python3 state_sync.py restore state/seen.json /tmp/resell-scout.sqlite
+        run: |
+          git fetch origin main
+          git show origin/main:state/seen.json > /tmp/resell-latest-seen.json
+          python3 state_sync.py restore /tmp/resell-latest-seen.json /tmp/resell-scout.sqlite
       - name: Check new Vinted offers
         env:
           VINTED_ACCESS_ALLOWED: '1'
@@ -28,14 +33,26 @@ jobs:
       - name: Save seen listings
         if: success()
         run: |
-          python3 state_sync.py export state/seen.json /tmp/resell-scout.sqlite
-          if ! git diff --quiet -- state/seen.json || [ ! -f state/seen.json ]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git show origin/main:state/seen.json > /tmp/resell-latest-seen.json
+            python3 state_sync.py restore /tmp/resell-latest-seen.json /tmp/resell-scout.sqlite
+            python3 state_sync.py export /tmp/resell-merged-seen.json /tmp/resell-scout.sqlite
+            git checkout -B main origin/main
+            cp /tmp/resell-merged-seen.json state/seen.json
+            if git diff --quiet -- state/seen.json; then
+              exit 0
+            fi
             git add state/seen.json
             git commit -m 'Update observed listings [skip ci]'
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "State push collided with another update (attempt $attempt/3); retrying"
+          done
+          exit 1
       - name: Notify on failure
         if: failure()
         env:
