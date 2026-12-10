@@ -5,93 +5,235 @@
     {
       "name": "Ralph Lauren Oxford-Hemden",
       "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Oxford&price_to=45",
-      "brand": "Ralph Lauren",
-      "model_terms": ["Polo Ralph Lauren", "Oxford"],
+      "brand": "Polo Ralph Lauren",
+      "model_terms": [
+        "Oxford"
+      ],
       "sizes": [],
       "max_buy": 45,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 7,
-      "min_title_overlap": 0.12,
-      "exclude": ["defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "defekt",
+        "beschädigt",
+        "hose",
+        "pants",
+        "trousers"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": [],
+      "brand_aliases": [
+        "Polo Ralph Lauren",
+        "Ralph Lauren"
+      ],
+      "item_type_any": [
+        "hemd",
+        "shirt",
+        "chemise"
+      ]
     },
     {
       "name": "Ralph Lauren Rugby-Shirts",
       "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Rugby&price_to=65",
       "brand": "Polo Ralph Lauren",
-      "model_terms": ["Polo Ralph Lauren", "Rugby"],
+      "model_terms": [
+        "Rugby"
+      ],
       "sizes": [],
       "max_buy": 65,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 7,
-      "min_title_overlap": 0.12,
-      "exclude": ["defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "defekt",
+        "beschädigt",
+        "hoodie",
+        "sweatshirt",
+        "pullover"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": [],
+      "brand_aliases": [
+        "Polo Ralph Lauren",
+        "Ralph Lauren"
+      ]
     },
     {
       "name": "Patagonia Synchilla",
       "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Synchilla&price_to=80",
       "brand": "Patagonia",
-      "model_terms": ["Patagonia", "Synchilla"],
+      "model_terms": [
+        "Synchilla"
+      ],
       "sizes": [],
       "max_buy": 80,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 9,
-      "min_title_overlap": 0.12,
-      "exclude": ["style", "defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "style",
+        "defekt",
+        "beschädigt",
+        "weste",
+        "vest",
+        "gilet",
+        "bodywarmer"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": [],
+      "item_type_any": [
+        "fleece",
+        "polaire",
+        "pullover",
+        "snap-t",
+        "jacke",
+        "jacket"
+      ]
+    },
+    {
+      "name": "Patagonia Synchilla Westen",
+      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Synchilla&price_to=80",
+      "brand": "Patagonia",
+      "model_terms": [
+        "Synchilla"
+      ],
+      "sizes": [],
+      "max_buy": 80,
+      "minimum_margin": 20,
+      "asking_price_haircut": "0.20",
+      "estimated_other_costs": 9,
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "style",
+        "defekt",
+        "beschädigt"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": [],
+      "item_type_any": [
+        "weste",
+        "vest",
+        "gilet",
+        "bodywarmer"
+      ]
     },
     {
       "name": "Carhartt WIP Detroit-Jacken",
       "search_url": "https://www.vinted.de/catalog?search_text=Carhartt%20WIP%20Detroit&price_to=100",
       "brand": "Carhartt",
-      "model_terms": ["Carhartt", "Detroit"],
+      "model_terms": [
+        "Detroit"
+      ],
       "sizes": [],
       "max_buy": 100,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 10,
-      "min_title_overlap": 0.12,
-      "exclude": ["hoodie", "sweatshirt", "style", "defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "hoodie",
+        "sweatshirt",
+        "style",
+        "defekt",
+        "beschädigt"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": [],
+      "brand_aliases": [
+        "Carhartt",
+        "Carhartt WIP"
+      ],
+      "item_type_any": [
+        "jacke",
+        "jacket",
+        "veste"
+      ]
     },
     {
       "name": "The North Face Nuptse 700 Winterjacken",
       "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Nuptse%20700&price_to=120",
       "brand": "The North Face",
-      "model_terms": ["Nuptse", "700"],
+      "model_terms": [
+        "Nuptse",
+        "700"
+      ],
       "sizes": [],
       "max_buy": 120,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 12,
-      "min_title_overlap": 0.12,
-      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "diablo", "defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "weste",
+        "vest",
+        "bodywarmer",
+        "kinder",
+        "kids",
+        "junior",
+        "diablo",
+        "defekt",
+        "beschädigt"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": []
     },
     {
       "name": "The North Face Himalayan Parka Winterjacken",
       "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Himalayan%20Parka&price_to=130",
       "brand": "The North Face",
-      "model_terms": ["Himalayan", "Parka"],
+      "model_terms": [
+        "Himalayan",
+        "Parka"
+      ],
       "sizes": [],
       "max_buy": 130,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 14,
-      "min_title_overlap": 0.12,
-      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "weste",
+        "vest",
+        "bodywarmer",
+        "kinder",
+        "kids",
+        "junior",
+        "defekt",
+        "beschädigt"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": []
     },
     {
       "name": "Patagonia Down Sweater Winterjacken",
       "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Down%20Sweater&price_to=110",
       "brand": "Patagonia",
-      "model_terms": ["Down Sweater"],
+      "model_terms": [
+        "Down Sweater"
+      ],
       "sizes": [],
       "max_buy": 110,
       "minimum_margin": 20,
-      "asking_price_haircut": "0.10",
+      "asking_price_haircut": "0.20",
       "estimated_other_costs": 10,
-      "min_title_overlap": 0.12,
-      "exclude": ["weste", "vest", "bodywarmer", "kinder", "kids", "junior", "infant", "defekt", "beschädigt"]
+      "min_title_overlap": 0.3,
+      "exclude": [
+        "weste",
+        "vest",
+        "bodywarmer",
+        "kinder",
+        "kids",
+        "junior",
+        "infant",
+        "defekt",
+        "beschädigt"
+      ],
+      "sold_price_haircut": "0.10",
+      "sold_comps": []
     }
   ]
 }
