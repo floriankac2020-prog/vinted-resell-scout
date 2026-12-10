@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Restore seen listings
         run: python3 state_sync.py restore state/seen.json /tmp/resell-scout.sqlite
       - name: Check new Vinted offers
