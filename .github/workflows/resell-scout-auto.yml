@@ -2,7 +2,7 @@ name: Resell Scout Auto
 
 on:
   schedule:
-    - cron: '4/5 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       test_push:
@@ -63,6 +63,7 @@ jobs:
         if: ${{ !inputs.test_push }}
         env:
           VINTED_ACCESS_ALLOWED: '1'
+          SCOUT_BATCH_SIZE: '6'
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 scout.py --config config.example.json --db /tmp/resell-scout.sqlite --once
       - name: Save seen listings
