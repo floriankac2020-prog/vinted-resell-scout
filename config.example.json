@@ -2,430 +2,40 @@
   "interval_seconds": 300,
   "watches": [
     {
-      "name": "Ralph Lauren Oxford-Hemden",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Oxford&price_to=45",
+      "name": "Polo Ralph Lauren Kleidung",
+      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren&price_to=120",
       "brand": "Polo Ralph Lauren",
-      "model_terms": [
-        "Oxford"
-      ],
-      "sizes": [],
-      "max_buy": 45,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 7,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "hose",
-        "pants",
-        "trousers"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
       "brand_aliases": [
         "Polo Ralph Lauren",
         "Ralph Lauren"
       ],
-      "item_type_any": [
-        "hemd",
-        "shirt",
-        "chemise"
-      ]
-    },
-    {
-      "name": "Ralph Lauren Rugby-Shirts",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Rugby&price_to=65",
-      "brand": "Polo Ralph Lauren",
-      "model_terms": [
-        "Rugby"
-      ],
-      "sizes": [],
-      "max_buy": 65,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 7,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "hoodie",
-        "sweatshirt",
-        "pullover"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ]
-    },
-    {
-      "name": "Patagonia Synchilla",
-      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Synchilla&price_to=80",
-      "brand": "Patagonia",
-      "model_terms": [
-        "Synchilla"
-      ],
-      "sizes": [],
-      "max_buy": 80,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "style",
-        "defekt",
-        "beschädigt",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "item_type_any": [
-        "fleece",
-        "polaire",
-        "pullover",
-        "snap-t",
-        "jacke",
-        "jacket"
-      ]
-    },
-    {
-      "name": "Patagonia Synchilla Westen",
-      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Synchilla&price_to=80",
-      "brand": "Patagonia",
-      "model_terms": [
-        "Synchilla"
-      ],
-      "sizes": [],
-      "max_buy": 80,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "style",
-        "defekt",
-        "beschädigt"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "item_type_any": [
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer"
-      ]
-    },
-    {
-      "name": "Carhartt WIP Detroit-Jacken",
-      "search_url": "https://www.vinted.de/catalog?search_text=Carhartt%20WIP%20Detroit&price_to=100",
-      "brand": "Carhartt",
-      "model_terms": [
-        "Detroit"
-      ],
-      "sizes": [],
-      "max_buy": 100,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 10,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "hoodie",
-        "sweatshirt",
-        "style",
-        "defekt",
-        "beschädigt"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "brand_aliases": [
-        "Carhartt",
-        "Carhartt WIP"
-      ],
-      "item_type_any": [
-        "jacke",
-        "jacket",
-        "veste"
-      ]
-    },
-    {
-      "name": "The North Face Nuptse 700 Winterjacken",
-      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Nuptse%20700&price_to=120",
-      "brand": "The North Face",
-      "model_terms": [
-        "Nuptse",
-        "700"
-      ],
-      "sizes": [],
+      "clothing_only": true,
       "max_buy": 120,
       "minimum_margin": 20,
       "asking_price_haircut": "0.20",
-      "estimated_other_costs": 12,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "weste",
-        "vest",
-        "bodywarmer",
-        "kinder",
-        "kids",
-        "junior",
-        "diablo",
-        "defekt",
-        "beschädigt"
-      ],
       "sold_price_haircut": "0.10",
-      "sold_comps": []
-    },
-    {
-      "name": "The North Face Himalayan Parka Winterjacken",
-      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Himalayan%20Parka&price_to=130",
-      "brand": "The North Face",
-      "model_terms": [
-        "Himalayan",
-        "Parka"
-      ],
-      "sizes": [],
-      "max_buy": 130,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "estimated_other_costs": 14,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "weste",
-        "vest",
-        "bodywarmer",
-        "kinder",
-        "kids",
-        "junior",
-        "defekt",
-        "beschädigt"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": []
-    },
-    {
-      "name": "Patagonia Down Sweater Winterjacken",
-      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Down%20Sweater&price_to=110",
-      "brand": "Patagonia",
-      "model_terms": [
-        "Down Sweater"
-      ],
-      "sizes": [],
-      "max_buy": 110,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
+      "sold_comps": [],
       "estimated_other_costs": 10,
       "min_title_overlap": 0.3,
       "exclude": [
-        "weste",
-        "vest",
-        "bodywarmer",
-        "kinder",
-        "kids",
-        "junior",
-        "infant",
-        "defekt",
-        "beschädigt"
-      ],
-      "sold_price_haircut": "0.10",
-      "sold_comps": []
-    },
-    {
-      "name": "Polo Ralph Lauren Poloshirts",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Polo%20Shirt&price_to=45",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "poloshirt",
-        "polohemd",
-        "polo shirt"
-      ],
-      "sizes": [],
-      "max_buy": 45,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 7,
-      "min_title_overlap": 0.3,
-      "exclude": [
         "defekt",
         "beschädigt",
         "kinder",
         "kids",
         "junior",
-        "style",
-        "rugby",
-        "t-shirt",
-        "tee",
-        "sweatshirt",
-        "hoodie"
+        "fake",
+        "replika"
       ]
     },
     {
-      "name": "Polo Ralph Lauren T-Shirts",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20T-Shirt&price_to=30",
-      "brand": "Polo Ralph Lauren",
+      "name": "The North Face Kleidung",
+      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face&price_to=140",
+      "brand": "The North Face",
       "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
+        "The North Face"
       ],
-      "model_terms": [],
-      "item_type_any": [
-        "t-shirt",
-        "tshirt",
-        "tee"
-      ],
-      "sizes": [],
-      "max_buy": 30,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 6,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "rugby",
-        "sweatshirt",
-        "hoodie"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Sweatshirts",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Sweatshirt&price_to=55",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "sweatshirt",
-        "sweater",
-        "sweat"
-      ],
-      "sizes": [],
-      "max_buy": 55,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 8,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "hoodie",
-        "kapuze",
-        "rugby"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Hoodies",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Hoodie&price_to=65",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hoodie",
-        "kapuzenpullover",
-        "kapuzenjacke"
-      ],
-      "sizes": [],
-      "max_buy": 65,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "rugby"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Strickpullover",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Pullover&price_to=70",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "pullover",
-        "strickpullover",
-        "knitwear",
-        "strickjacke",
-        "cardigan"
-      ],
-      "sizes": [],
-      "max_buy": 70,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "sweatshirt",
-        "hoodie",
-        "kapuze",
-        "rugby",
-        "fleece"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Jacken",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Jacke&price_to=100",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "jacke",
-        "jacket",
-        "veste",
-        "coat",
-        "mantel"
-      ],
-      "sizes": [],
-      "max_buy": 100,
+      "clothing_only": true,
+      "max_buy": 140,
       "minimum_margin": 20,
       "asking_price_haircut": "0.20",
       "sold_price_haircut": "0.10",
@@ -438,230 +48,24 @@
         "kinder",
         "kids",
         "junior",
-        "style",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer"
+        "fake",
+        "replika"
       ]
     },
     {
-      "name": "Polo Ralph Lauren Hosen",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Hose&price_to=60",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hose",
-        "hosen",
-        "pants",
-        "trousers",
-        "jeans",
-        "chino",
-        "chinos"
-      ],
-      "sizes": [],
-      "max_buy": 60,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "shorts",
-        "bermuda",
-        "kurze hose"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Shorts",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Shorts&price_to=40",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "shorts",
-        "bermuda",
-        "kurze hose"
-      ],
-      "sizes": [],
-      "max_buy": 40,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 7,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Kleider",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Kleid&price_to=65",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "kleid",
-        "dress",
-        "robe"
-      ],
-      "sizes": [],
-      "max_buy": 65,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "hemd",
-        "shirt",
-        "sweatshirt"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Röcke",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Rock&price_to=50",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "rock",
-        "skirt",
-        "jupe"
-      ],
-      "sizes": [],
-      "max_buy": 50,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 8,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style"
-      ]
-    },
-    {
-      "name": "Carhartt WIP Hoodies",
-      "search_url": "https://www.vinted.de/catalog?search_text=Carhartt%20WIP%20Hoodie&price_to=70",
-      "brand": "Carhartt",
-      "brand_aliases": [
-        "Carhartt",
-        "Carhartt WIP"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hoodie",
-        "kapuzenpullover"
-      ],
-      "sizes": [],
-      "max_buy": 70,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style"
-      ]
-    },
-    {
-      "name": "Carhartt WIP Hosen",
-      "search_url": "https://www.vinted.de/catalog?search_text=Carhartt%20WIP%20Hose&price_to=65",
-      "brand": "Carhartt",
-      "brand_aliases": [
-        "Carhartt",
-        "Carhartt WIP"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hose",
-        "pants",
-        "trousers",
-        "jeans",
-        "cargo"
-      ],
-      "sizes": [],
-      "max_buy": 65,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "shorts"
-      ]
-    },
-    {
-      "name": "Patagonia Fleece allgemein",
-      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Fleece&price_to=80",
+      "name": "Patagonia Kleidung",
+      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia&price_to=130",
       "brand": "Patagonia",
       "brand_aliases": [
         "Patagonia"
       ],
-      "model_terms": [],
-      "item_type_any": [
-        "fleece",
-        "polaire"
-      ],
-      "sizes": [],
-      "max_buy": 80,
+      "clothing_only": true,
+      "max_buy": 130,
       "minimum_margin": 20,
       "asking_price_haircut": "0.20",
       "sold_price_haircut": "0.10",
       "sold_comps": [],
-      "estimated_other_costs": 9,
+      "estimated_other_costs": 12,
       "min_title_overlap": 0.3,
       "exclude": [
         "defekt",
@@ -669,129 +73,20 @@
         "kinder",
         "kids",
         "junior",
-        "style",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer",
-        "synchilla"
+        "fake",
+        "replika"
       ]
     },
     {
-      "name": "The North Face Fleece",
-      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Fleece&price_to=75",
-      "brand": "The North Face",
-      "brand_aliases": [
-        "The North Face"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "fleece",
-        "polaire"
-      ],
-      "sizes": [],
-      "max_buy": 75,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 9,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer"
-      ]
-    },
-    {
-      "name": "The North Face Hoodies",
-      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Hoodie&price_to=60",
-      "brand": "The North Face",
-      "brand_aliases": [
-        "The North Face"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hoodie",
-        "kapuzenpullover"
-      ],
-      "sizes": [],
-      "max_buy": 60,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 8,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style"
-      ]
-    },
-    {
-      "name": "Polo Ralph Lauren Hemden allgemein",
-      "search_url": "https://www.vinted.de/catalog?search_text=Polo%20Ralph%20Lauren%20Hemd&price_to=55",
-      "brand": "Polo Ralph Lauren",
-      "brand_aliases": [
-        "Polo Ralph Lauren",
-        "Ralph Lauren"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "hemd",
-        "shirt",
-        "chemise"
-      ],
-      "sizes": [],
-      "max_buy": 55,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 8,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "oxford",
-        "rugby",
-        "t-shirt",
-        "sweatshirt",
-        "hoodie"
-      ]
-    },
-    {
-      "name": "Carhartt WIP Jacken allgemein",
-      "search_url": "https://www.vinted.de/catalog?search_text=Carhartt%20WIP%20Jacke&price_to=100",
+      "name": "Carhartt Kleidung",
+      "search_url": "https://www.vinted.de/catalog?search_text=Carhartt&price_to=120",
       "brand": "Carhartt",
       "brand_aliases": [
         "Carhartt WIP",
         "Carhartt"
       ],
-      "model_terms": [],
-      "item_type_any": [
-        "jacke",
-        "jacket",
-        "veste",
-        "coat"
-      ],
-      "sizes": [],
-      "max_buy": 100,
+      "clothing_only": true,
+      "max_buy": 120,
       "minimum_margin": 20,
       "asking_price_haircut": "0.20",
       "sold_price_haircut": "0.10",
@@ -804,87 +99,8 @@
         "kinder",
         "kids",
         "junior",
-        "style",
-        "detroit",
-        "weste",
-        "vest",
-        "gilet"
-      ]
-    },
-    {
-      "name": "Patagonia Jacken allgemein",
-      "search_url": "https://www.vinted.de/catalog?search_text=Patagonia%20Jacke&price_to=110",
-      "brand": "Patagonia",
-      "brand_aliases": [
-        "Patagonia"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "jacke",
-        "jacket",
-        "veste",
-        "coat",
-        "parka"
-      ],
-      "sizes": [],
-      "max_buy": 110,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 12,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "down sweater",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer",
-        "synchilla"
-      ]
-    },
-    {
-      "name": "The North Face Jacken allgemein",
-      "search_url": "https://www.vinted.de/catalog?search_text=The%20North%20Face%20Jacke&price_to=120",
-      "brand": "The North Face",
-      "brand_aliases": [
-        "The North Face"
-      ],
-      "model_terms": [],
-      "item_type_any": [
-        "jacke",
-        "jacket",
-        "veste",
-        "coat",
-        "parka"
-      ],
-      "sizes": [],
-      "max_buy": 120,
-      "minimum_margin": 20,
-      "asking_price_haircut": "0.20",
-      "sold_price_haircut": "0.10",
-      "sold_comps": [],
-      "estimated_other_costs": 13,
-      "min_title_overlap": 0.3,
-      "exclude": [
-        "defekt",
-        "beschädigt",
-        "kinder",
-        "kids",
-        "junior",
-        "style",
-        "nuptse",
-        "himalayan",
-        "weste",
-        "vest",
-        "gilet",
-        "bodywarmer"
+        "fake",
+        "replika"
       ]
     }
   ]
