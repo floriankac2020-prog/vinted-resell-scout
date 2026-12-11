@@ -361,9 +361,9 @@ def main() -> None:
     validate(config)
     batch_size = int(os.getenv("SCOUT_BATCH_SIZE", str(len(config["watches"]))))
     run_number = int(os.getenv("GITHUB_RUN_NUMBER", "1"))
+    total_watches = len(config["watches"])
     config = {**config, "watches": select_watches(config["watches"], batch_size, run_number)}
-    LOG.info("Prüfe %d von %d Suchprofilen in diesem Lauf", len(config["watches"]),
-             len(json.loads(Path(args.config).read_text(encoding="utf-8"))["watches"]))
+    LOG.info("Prüfe %d von %d Suchprofilen in diesem Lauf", len(config["watches"]), total_watches)
     if os.getenv("VINTED_ACCESS_ALLOWED") != "1":
         parser.error("VINTED_ACCESS_ALLOWED=1 fehlt. Vinted-Abruf nur mit zulässigem Zugang aktivieren; siehe README.")
     if not args.dry_run and not re.fullmatch(r"[A-Za-z0-9_-]{16,64}", os.getenv("NTFY_TOPIC") or config.get("push_topic", "")):
