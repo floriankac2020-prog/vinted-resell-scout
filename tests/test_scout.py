@@ -149,4 +149,21 @@ class TestScout(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT item_id FROM alerts").fetchone()[0],"123")
 
 
+    def test_all_new_candidates_are_evaluated_in_one_scan(self):
+        db=sqlite3.connect(":memory:")
+        db.executescript("CREATE TABLE seen(rule TEXT,item_id TEXT,seen_at INTEGER,PRIMARY KEY(rule,item_id));"
+                         "CREATE TABLE alerts(rule TEXT,item_id TEXT,sent_at INTEGER,PRIMARY KEY(rule,item_id));")
+        db.execute("INSERT INTO seen VALUES (?,?,?)", ("Oxford", "baseline", 0))
+        newest=[item(i, 25) for i in range(100, 112)]
+        sent=[]
+        def provider(_url, *, comparable):
+            return self.pool if comparable else newest
+        def send(_topic, _message, url):
+            sent.append(url)
+        config={"watches":[RULE], "push_topic":"resell_examplelongrandomtopic",
+                "max_candidates_per_cycle":8}
+        self.assertEqual(cycle(config, db, live=True, provider=provider, send=send), 12)
+        self.assertEqual(len(sent), 12)
+        self.assertEqual(cycle(config, db, live=True, provider=provider, send=send), 0)
+
 if __name__ == "__main__": unittest.main()
