@@ -160,12 +160,12 @@ def has_item_type(title: str, term: str) -> bool:
 def garment_kind(title: str) -> str | None:
     """Keep broad brand searches from pricing one kind of clothing as another."""
     title = text(title)
-    without_brand = re.sub(r"\b(?:polo ralph lauren|ralph lauren)\b", " ", title)
-    if re.search(r"\bpolo\b", without_brand):
-        return "polo_shirt"
     for kind, pattern in GARMENT_KINDS:
         if re.search(pattern, title):
             return kind
+    without_brand = re.sub(r"\b(?:polo ralph lauren|ralph lauren)\b", " ", title)
+    if re.search(r"\bpolo\b", without_brand):
+        return "polo_shirt"
     return None
 
 
