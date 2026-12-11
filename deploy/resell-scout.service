@@ -1,0 +1,21 @@
+[Unit]
+Description=Vinted Resell Scout (one search batch)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=resellscout
+Group=resellscout
+WorkingDirectory=/opt/resell-scout
+EnvironmentFile=/etc/resell-scout.env
+Environment=SCOUT_STATE_DIR=/var/lib/resell-scout
+Environment=SCOUT_BATCH_SIZE=1
+StateDirectory=resell-scout
+ExecStart=/usr/bin/python3 /opt/resell-scout/server_runner.py
+TimeoutStartSec=5min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
