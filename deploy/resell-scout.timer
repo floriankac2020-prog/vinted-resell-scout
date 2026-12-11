@@ -1,0 +1,11 @@
+[Unit]
+Description=Start the Resell Scout every five minutes after the preceding run
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=30s
+Unit=resell-scout.service
+
+[Install]
+WantedBy=timers.target
