@@ -27,6 +27,21 @@ UA = "ResellScout/0.1 (personal listing monitor)"
 BAD_WORDS = ("fake", "replica", "replika", "fälsch", "nachmach", "dupe", "1:1", "inspired", "inspiriert")
 DEFECT_WORDS = re.compile(r"\b(?:loch|löcher|fleck\w*|riss|risse|repariert|kaputt|pilling|hole|holes|stain\w*|tear\w*|tache\w*|trou\w*|réparé\w*)\b", re.IGNORECASE)
 STOP_WORDS = {"the", "and", "von", "mit", "für", "das", "ein", "eine", "polo", "ralph", "lauren", "carhartt", "wip", "patagonia", "north", "face", "herren", "damen", "men", "women", "original"}
+GARMENT_KINDS = (
+    ("vest", r"\b(?:weste|vest|gilet|bodywarmer)\b"),
+    ("fleece", r"\b(?:fleece|polaire|synchilla)\b"),
+    ("jacket", r"\b(?:jacke|jacket|veste|mantel|coat|parka|doudoune|puffer|winterjacke|windbreaker)\b"),
+    ("hoodie", r"\b(?:hoodie|kapuzenpullover|kapuzenjacke)\b"),
+    ("sweatshirt", r"\b(?:sweatshirt|sweater|sweat)\b"),
+    ("polo_shirt", r"\b(?:poloshirt|polo-shirt|polo shirt)\b"),
+    ("t_shirt", r"\b(?:t-shirt|tee|tshirt)\b"),
+    ("shirt", r"\b(?:hemd|hemden|chemise|shirt|oxford|rugby)\b"),
+    ("knitwear", r"\b(?:pullover|strickpullover|strickjacke|cardigan|knitwear|pull)\b"),
+    ("shorts", r"\b(?:shorts|bermuda|kurze hose)\b"),
+    ("trousers", r"\b(?:hose|hosen|pants|trousers|jeans|chino|cargo|pantalon)\b"),
+    ("dress", r"\b(?:kleid|dress|robe)\b"),
+    ("skirt", r"\b(?:rock|skirt|jupe)\b"),
+)
 
 
 def money(value: object) -> Decimal:
@@ -142,9 +157,22 @@ def has_item_type(title: str, term: str) -> bool:
     return bool(re.search(r"(?<!\w)" + re.escape(text(term)) + r"(?!\w)", title))
 
 
+def garment_kind(title: str) -> str | None:
+    """Keep broad brand searches from pricing one kind of clothing as another."""
+    title = text(title)
+    without_brand = re.sub(r"\b(?:polo ralph lauren|ralph lauren)\b", " ", title)
+    if re.search(r"\bpolo\b", without_brand):
+        return "polo_shirt"
+    for kind, pattern in GARMENT_KINDS:
+        if re.search(pattern, title):
+            return kind
+    return None
+
+
 def title_matches(item: Item, rule: dict) -> bool:
     title = text(item.title)
     return (all(text(term) in title for term in rule.get("model_terms", []))
+            and (not rule.get("clothing_only") or garment_kind(title) is not None)
             and (not rule.get("item_type_any") or any(has_item_type(title, term) for term in rule["item_type_any"]))
             and not DEFECT_WORDS.search(title)
             and not any(bad in title for bad in BAD_WORDS + tuple(text(x) for x in rule.get("exclude", []))))
@@ -159,6 +187,7 @@ def eligible(item: Item, rule: dict) -> bool:
 
 def comparable_items(candidate: Item, pool: list[Item], rule: dict) -> list[Item]:
     base = words(candidate.title)
+    candidate_kind = garment_kind(candidate.title) if rule.get("clothing_only") else None
     chosen = []
     for other in pool:
         if other.id == candidate.id or other.price <= 0 or other.currency != "EUR":
@@ -168,6 +197,8 @@ def comparable_items(candidate: Item, pool: list[Item], rule: dict) -> list[Item
         if candidate.condition and other.condition and text(candidate.condition) != text(other.condition):
             continue
         if not title_matches(other, rule):
+            continue
+        if candidate_kind and garment_kind(other.title) != candidate_kind:
             continue
         other_words = words(other.title)
         overlap = len(base & other_words) / max(1, len(base | other_words))
@@ -328,8 +359,8 @@ def validate(config: dict) -> None:
         if name in names: raise ValueError("Suchnamen müssen eindeutig sein")
         names.add(name)
         query_for(rule["search_url"], comparable=False)
-        if not rule.get("brand") or not (rule.get("model_terms") or rule.get("item_type_any")):
-            raise ValueError(f"{name}: Marke sowie Modell oder Kleidungsart fehlen")
+        if not rule.get("brand") or not (rule.get("model_terms") or rule.get("item_type_any") or rule.get("clothing_only")):
+            raise ValueError(f"{name}: Marke sowie Modell oder Kleidungssuche fehlen")
         if not rule.get("brand_aliases", [rule["brand"]]) or any(not text(x) for x in rule.get("brand_aliases", [rule["brand"]])):
             raise ValueError(f"{name}: brand_aliases enthält leere Werte")
         if money(rule["max_buy"]) <= 0 or money(rule.get("minimum_margin", 20)) < 20:
@@ -380,3 +411,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
