@@ -1,6 +1,5 @@
 {
   "interval_seconds": 300,
-  "max_candidates_per_cycle": 8,
   "watches": [
     {
       "name": "Ralph Lauren Oxford-Hemden",
