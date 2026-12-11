@@ -276,9 +276,10 @@ def cycle(config: dict, db: sqlite3.Connection, *, live: bool, notify_existing: 
             if first_run and not notify_existing:
                 LOG.info("%s: first scan, marked %d existing listings as seen", name, len(newest))
                 fresh = []
+            watch_alerts = 0
             if fresh:
                 comps_pool = get_items(url, comparable=True)
-                for item in fresh[:int(config.get("max_candidates_per_cycle", 8))]:
+                for item in fresh:
                     result = evaluate(item, comps_pool, rule)
                     if not result:
                         continue
@@ -292,15 +293,13 @@ def cycle(config: dict, db: sqlite3.Connection, *, live: bool, notify_existing: 
                     else:
                         print("\n" + message + "\n")
                     alerts += 1
-            # Seen IDs are committed only after the comparison and notifications succeeded.
-            limited = {x.id for x in fresh[int(config.get("max_candidates_per_cycle", 8)):]} 
+                    watch_alerts += 1
+            # Mark listings seen only after every new candidate was evaluated.
             for item in newest:
-                if item.id in limited:
-                    continue
                 db.execute("INSERT OR IGNORE INTO seen VALUES (?,?,?)", (name,item.id,int(time.time())))
             db.commit()
             successful_watches += 1
-            LOG.info("%s: %d listings, %d new candidates",name,len(newest),len(fresh))
+            LOG.info("%s: %d listings, %d new candidates evaluated, %d alerts sent", name, len(newest), len(fresh), watch_alerts)
         except Exception as exc:
             db.rollback()
             LOG.error("%s: %s", name, exc)
