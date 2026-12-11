@@ -311,6 +311,15 @@ def cycle(config: dict, db: sqlite3.Connection, *, live: bool, notify_existing: 
     return alerts
 
 
+def select_watches(watches: list[dict], batch_size: int, run_number: int) -> list[dict]:
+    """Spread searches across runs so one run never requests all categories."""
+    if batch_size < 1 or run_number < 1:
+        raise ValueError("Batch size and run number must be positive")
+    groups = (len(watches) + batch_size - 1) // batch_size
+    group = (run_number - 1) % groups
+    return [watch for index, watch in enumerate(watches) if index % groups == group]
+
+
 def validate(config: dict) -> None:
     if not isinstance(config.get("watches"), list) or not config["watches"]:
         raise ValueError("config.json benötigt mindestens eine Suche")
@@ -350,6 +359,11 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     validate(config)
+    batch_size = int(os.getenv("SCOUT_BATCH_SIZE", str(len(config["watches"]))))
+    run_number = int(os.getenv("GITHUB_RUN_NUMBER", "1"))
+    config = {**config, "watches": select_watches(config["watches"], batch_size, run_number)}
+    LOG.info("Prüfe %d von %d Suchprofilen in diesem Lauf", len(config["watches"]),
+             len(json.loads(Path(args.config).read_text(encoding="utf-8"))["watches"]))
     if os.getenv("VINTED_ACCESS_ALLOWED") != "1":
         parser.error("VINTED_ACCESS_ALLOWED=1 fehlt. Vinted-Abruf nur mit zulässigem Zugang aktivieren; siehe README.")
     if not args.dry_run and not re.fullmatch(r"[A-Za-z0-9_-]{16,64}", os.getenv("NTFY_TOPIC") or config.get("push_topic", "")):
