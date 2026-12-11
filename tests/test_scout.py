@@ -89,6 +89,7 @@ class TestScout(unittest.TestCase):
         self.assertEqual(garment_kind("The North Face Nuptse Winterjacke"), "jacket")
         self.assertEqual(garment_kind("Patagonia Synchilla Fleece Weste"), "vest")
         self.assertEqual(garment_kind("Polo Ralph Lauren Polo Blau"), "polo_shirt")
+        self.assertEqual(garment_kind("Polo Ralph Lauren Polo Jacke"), "jacket")
 
     def test_sold_prices_override_asking_prices_and_set_buy_ceiling(self):
         rule = {**RULE, "sold_comps": [
