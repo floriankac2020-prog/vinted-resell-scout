@@ -7,7 +7,7 @@ from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from scout import CatalogParser, Item, comparable_items, cycle, eligible, evaluate, push_send, query_for, validate
+from scout import CatalogParser, Item, comparable_items, cycle, eligible, evaluate, garment_kind, push_send, query_for, validate
 from state_sync import export, restore
 
 
@@ -70,6 +70,25 @@ class TestScout(unittest.TestCase):
         self.assertTrue(eligible(item(53, 25, title="Polo Ralph Lauren Hoodie Blau"), hoodie))
         self.assertFalse(eligible(item(54, 25, title="Polo Ralph Lauren Sweatshirt Blau"), hoodie))
         validate({"watches": [polo]})
+
+    def test_broad_brand_watch_accepts_clothing_and_compares_same_kind(self):
+        rule = {**RULE, "model_terms": [], "clothing_only": True,
+                "brand_aliases": ["Polo Ralph Lauren", "Ralph Lauren"],
+                "max_buy": 120, "asking_price_haircut": "0.20"}
+        candidate = item(60, 25, title="Polo Ralph Lauren Hoodie Blau")
+        good = [item(61, 65, title="Ralph Lauren Hoodie Blau", brand="Ralph Lauren"),
+                item(62, 70, title="Polo Ralph Lauren Hoodie Blau"),
+                item(63, 75, title="Polo Ralph Lauren Hoodie Blau")]
+        other = [item(64, 170, title="Polo Ralph Lauren Jacke Blau"),
+                 item(65, 160, title="Polo Ralph Lauren T-Shirt Blau")]
+        self.assertTrue(eligible(candidate, rule))
+        self.assertFalse(eligible(item(66, 20, title="Polo Ralph Lauren Ledertasche"), rule))
+        self.assertEqual(comparable_items(candidate, good + other, rule), good)
+        self.assertEqual(evaluate(candidate, good + other, rule)["gross"], Decimal("27.00"))
+        validate({"watches": [rule]})
+        self.assertEqual(garment_kind("The North Face Nuptse Winterjacke"), "jacket")
+        self.assertEqual(garment_kind("Patagonia Synchilla Fleece Weste"), "vest")
+        self.assertEqual(garment_kind("Polo Ralph Lauren Polo Blau"), "polo_shirt")
 
     def test_sold_prices_override_asking_prices_and_set_buy_ceiling(self):
         rule = {**RULE, "sold_comps": [
@@ -167,3 +186,4 @@ class TestScout(unittest.TestCase):
         self.assertEqual(cycle(config, db, live=True, provider=provider, send=send), 0)
 
 if __name__ == "__main__": unittest.main()
+
